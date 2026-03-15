@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportBook — Reserve Your Lane & Court</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HERO ─────────────────────────────────────────── -->
+  <header class="hero">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="hero-badge">Sport Booking Platform</span>
+      <h1 class="hero-title">Book Your <em>Perfect</em> Game</h1>
+      <p class="hero-sub">Reserve bowling machines &amp; pickleball courts in seconds</p>
+
+      <div class="sport-picker" id="sport-picker">
+        <div class="sport-card active" data-sport="bowling" onclick="selectSport('bowling', this)">
+          <div class="sport-icon">🏏</div>
+          <div class="sport-name">Bowling Machine</div>
+          <div class="sport-desc">4 lanes available</div>
+        </div>
+        <div class="sport-card" data-sport="pickleball" onclick="selectSport('pickleball', this)">
+          <div class="sport-icon">🏓</div>
+          <div class="sport-name">Pickleball</div>
+          <div class="sport-desc">6 courts available</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── BOOKING FLOW ──────────────────────────────────── -->
+  <main class="booking-main" id="booking-main">
+
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step-item active" id="si-1">
+        <div class="step-circle">1</div>
+        <span class="step-label">Date &amp; Time</span>
+      </div>
+      <div class="step-line" id="sl-1"></div>
+      <div class="step-item" id="si-2">
+        <div class="step-circle">2</div>
+        <span class="step-label">Lane / Court</span>
+      </div>
+      <div class="step-line" id="sl-2"></div>
+      <div class="step-item" id="si-3">
+        <div class="step-circle">3</div>
+        <span class="step-label">Details</span>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <section id="step-datetime" class="step-section">
+      <p class="section-title">Select a date</p>
+      <div class="date-row" id="date-row"></div>
+
+      <p class="section-title" style="margin-top:2rem">Select a time slot</p>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-swatch ls-available"></div> Available</div>
+        <div class="legend-item"><div class="legend-swatch ls-selected"></div> Selected</div>
+        <div class="legend-item"><div class="legend-swatch ls-booked"></div> Booked</div>
+      </div>
+      <div class="slots-grid" id="slots-grid"></div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step-court" class="step-section hidden">
+      <p class="section-title" id="court-section-label">Select a lane</p>
+      <div class="court-grid" id="court-grid"></div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section id="step-details" class="step-section hidden">
+      <p class="section-title">Your details</p>
+      <div class="card" style="margin-bottom:1.5rem">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inp-name">Full name</label>
+            <input type="text" id="inp-name" placeholder="e.g. Ravi Kumar" />
+          </div>
+          <div class="form-group">
+            <label for="inp-phone">Phone number</label>
+            <input type="text" id="inp-phone" placeholder="+91 9876543210" />
+          </div>
+          <div class="form-group">
+            <label for="inp-email">Email address</label>
+            <input type="email" id="inp-email" placeholder="you@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="inp-players">Number of players</label>
+            <select id="inp-players">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-title">Booking summary</p>
+      <div class="card summary-card">
+        <div class="summary-row"><span class="summary-label">Sport</span><span id="sum-sport">—</span></div>
+        <div class="summary-row"><span class="summary-label">Date</span><span id="sum-date">—</span></div>
+        <div class="summary-row"><span class="summary-label">Time</span><span id="sum-time">—</span></div>
+        <div class="summary-row"><span class="summary-label">Lane / Court</span><span id="sum-court">—</span></div>
+        <div class="summary-row"><span class="summary-label">Duration</span><span>60 min</span></div>
+        <div class="summary-row total-row"><span class="summary-label">Total</span><span id="sum-total">—</span></div>
+      </div>
+    </section>
+
+    <!-- SUCCESS -->
+    <section id="success-screen" class="step-section hidden success-section">
+      <div class="success-icon-wrap">✓</div>
+      <h2 class="success-title">Booking Confirmed!</h2>
+      <p class="success-sub">A confirmation has been sent to your email.</p>
+      <div class="booking-ref-box" id="booking-ref">BK-000000</div>
+      <button class="btn-primary" style="max-width:240px;margin:0 auto" onclick="resetBooking()">
+        Book Another Session ↗
+      </button>
+    </section>
+
+    <!-- NAV -->
+    <div class="nav-btns" id="nav-btns">
+      <button id="back-btn" class="btn-secondary hidden" onclick="prevStep()">← Back</button>
+      <button id="next-btn" class="btn-primary" onclick="nextStep()">Continue →</button>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
